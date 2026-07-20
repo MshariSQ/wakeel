@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>وكيل | تعلّم الذكاء الاصطناعي و AI Agents بالعربي</title>
+<meta name="description" content="منصة عربية تعلّمك كيف تستخدم Claude و Claude Code وتبني وكلاء ذكاء اصطناعي (AI Agents) خطوة بخطوة، وتحوّل مهاراتك إلى دخل." />
+<meta property="og:title" content="وكيل | تعلّم الذكاء الاصطناعي و AI Agents بالعربي" />
+<meta property="og:description" content="دروس عملية بالعربي عن Claude و Claude Code وبناء وكلاء الذكاء الاصطناعي، وكيف تكسب منها." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0B0D12; --bg-2:#0F131C; --surface:#141926; --surface-2:#1B2233;
+    --border:rgba(255,255,255,.08); --text:#EAF0F8; --muted:#94A1B8;
+    --mint:#35E6C4; --mint-2:#18B79A; --amber:#FFB454; --amber-2:#FF9E2C;
+    --radius:18px; --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .grad-text{background:linear-gradient(120deg,var(--mint),#7FE9FF 60%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;font-weight:700;font-size:16px;cursor:pointer;border:none;transition:transform .2s ease,box-shadow .2s ease,background .2s ease;font-family:inherit}
+  .btn-primary{background:linear-gradient(120deg,var(--mint),var(--mint-2));color:#04120F;box-shadow:0 8px 30px rgba(53,230,196,.28)}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(53,230,196,.4)}
+  .btn-amber{background:linear-gradient(120deg,var(--amber),var(--amber-2));color:#241300;box-shadow:0 8px 30px rgba(255,180,84,.25)}
+  .btn-amber:hover{transform:translateY(-3px)}
+  .btn-ghost{background:rgba(255,255,255,.04);color:var(--text);border:1px solid var(--border)}
+  .btn-ghost:hover{background:rgba(255,255,255,.09);transform:translateY(-3px)}
+  header{position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);background:rgba(11,13,18,.72);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}
+  .logo .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--mint),var(--amber));display:grid;place-items:center;color:#04120F;font-weight:900;font-size:18px;box-shadow:0 4px 18px rgba(53,230,196,.35)}
+  .nav-links{display:flex;align-items:center;gap:28px}
+  .nav-links a{color:var(--muted);font-weight:500;font-size:16px;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  .menu-btn{display:none;background:none;border:none;color:var(--text);font-size:26px;cursor:pointer}
+  .hero{position:relative;padding:90px 0 70px;overflow:hidden}
+  .glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;z-index:0;pointer-events:none}
+  .glow.a{width:520px;height:520px;background:rgba(53,230,196,.22);top:-160px;left:-120px}
+  .glow.b{width:460px;height:460px;background:rgba(255,180,84,.16);bottom:-180px;right:-100px}
+  .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;background:rgba(53,230,196,.1);border:1px solid rgba(53,230,196,.28);color:var(--mint);font-weight:700;font-size:14px;margin-bottom:22px}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
+  h1.hero-title{font-size:clamp(34px,5vw,58px);font-weight:900;line-height:1.15;letter-spacing:-.5px}
+  .hero p.sub{color:var(--muted);font-size:19px;margin:22px 0 30px;max-width:560px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-note{margin-top:18px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:8px}
+  .terminal{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:perspective(1200px) rotateY(-6deg) rotateX(3deg)}
+  .term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--surface-2);border-bottom:1px solid var(--border)}
+  .term-bar .d{width:12px;height:12px;border-radius:50%}
+  .term-bar .r{background:#FF5F57}.term-bar .y{background:#FEBC2E}.term-bar .g{background:#28C840}
+  .term-title{margin-inline-start:auto;color:var(--muted);font-size:13px;direction:ltr}
+  .term-body{padding:20px;font-family:'SF Mono',Menlo,monospace;font-size:13.5px;line-height:1.9;direction:ltr;text-align:left}
+  .term-body .cmd{color:#7FE9FF}
+  .term-body .ok{color:var(--mint)}
+  .term-body .mut{color:var(--muted)}
+  .term-body .am{color:var(--amber)}
+  .cursor{display:inline-block;width:8px;height:16px;background:var(--mint);vertical-align:-2px;animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  section{position:relative;z-index:2}
+  .sec{padding:80px 0}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 50px}
+  .eyebrow{color:var(--mint);font-weight:800;font-size:15px;letter-spacing:1px;margin-bottom:12px}
+  .sec-head h2{font-size:clamp(28px,4vw,42px);font-weight:900;line-height:1.2}
+  .sec-head p{color:var(--muted);font-size:18px;margin-top:14px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:30px}
+  .stat{text-align:center}
+  .stat .num{font-size:34px;font-weight:900}
+  .stat .lbl{color:var(--muted);font-size:15px;margin-top:4px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-6px);border-color:rgba(53,230,196,.4);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .card .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin-bottom:18px;background:linear-gradient(135deg,rgba(53,230,196,.18),rgba(255,180,84,.14));border:1px solid var(--border)}
+  .card h3{font-size:21px;font-weight:800;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:16px}
+  .card .tag{display:inline-block;margin-top:16px;font-size:13px;font-weight:700;color:var(--mint);background:rgba(53,230,196,.1);padding:5px 12px;border-radius:999px}
+  .features{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .feat{display:flex;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px}
+  .feat .fi{flex:0 0 46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(255,180,84,.12);border:1px solid var(--border)}
+  .feat h4{font-size:19px;font-weight:800;margin-bottom:6px}
+  .feat p{color:var(--muted);font-size:15.5px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .step{text-align:center;padding:30px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);position:relative}
+  .step .n{width:48px;height:48px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;font-weight:900;font-size:20px;background:linear-gradient(135deg,var(--mint),var(--mint-2));color:#04120F}
+  .step h4{font-size:19px;font-weight:800;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:15.5px}
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .plan{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;display:flex;flex-direction:column}
+  .plan.featured{border-color:var(--mint);box-shadow:0 20px 60px rgba(53,230,196,.14);position:relative}
+  .plan.featured::before{content:'الأكثر طلبًا';position:absolute;top:-13px;inset-inline-start:32px;background:linear-gradient(120deg,var(--mint),var(--mint-2));color:#04120F;font-weight:800;font-size:13px;padding:5px 14px;border-radius:999px}
+  .plan h3{font-size:22px;font-weight:800;margin-bottom:6px}
+  .plan .price{font-size:40px;font-weight:900;margin:10px 0}
+  .plan .price span{font-size:16px;color:var(--muted);font-weight:500}
+  .plan ul{list-style:none;margin:18px 0 26px;display:flex;flex-direction:column;gap:12px}
+  .plan li{display:flex;gap:10px;color:var(--muted);font-size:15.5px}
+  .plan li::before{content:'✓';color:var(--mint);font-weight:900}
+  .plan .btn{width:100%;justify-content:center;margin-top:auto}
+  .news{background:linear-gradient(135deg,var(--surface),var(--surface-2));border:1px solid var(--border);border-radius:24px;padding:48px;text-align:center;position:relative;overflow:hidden}
+  .news h2{font-size:clamp(26px,3.5vw,38px);font-weight:900}
+  .news p{color:var(--muted);font-size:18px;margin:14px 0 26px;max-width:560px;margin-inline:auto}
+  .news form{display:flex;gap:12px;max-width:520px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+  .news input{flex:1;min-width:220px;padding:14px 20px;border-radius:999px;border:1px solid var(--border);background:rgba(0,0,0,.3);color:var(--text);font-family:inherit;font-size:16px;outline:none}
+  .news input:focus{border-color:var(--mint)}
+  .news .ok-msg{color:var(--mint);font-weight:700;margin-top:16px;display:none}
+  .services{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:44px}
+  .services h2{font-size:clamp(26px,3.5vw,36px);font-weight:900;margin-bottom:12px}
+  .services p{color:var(--muted);font-size:17px;margin-bottom:22px}
+  .services .list{display:flex;flex-direction:column;gap:10px}
+  .services .list div{display:flex;gap:10px;color:var(--muted)}
+  .services .list div::before{content:'◆';color:var(--amber)}
+  footer{border-top:1px solid var(--border);padding:50px 0 30px;margin-top:70px;background:var(--bg-2)}
+  .foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:34px}
+  .foot-about{max-width:340px}
+  .foot-about p{color:var(--muted);margin-top:14px;font-size:15px}
+  .socials{display:flex;gap:12px;margin-top:20px}
+  .socials a{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);transition:.2s;color:var(--muted);font-weight:800}
+  .socials a:hover{color:var(--mint);border-color:var(--mint);transform:translateY(-3px)}
+  .foot-col h5{font-size:16px;font-weight:800;margin-bottom:16px}
+  .foot-col a{display:block;color:var(--muted);margin-bottom:10px;font-size:15px;transition:.2s}
+  .foot-col a:hover{color:var(--text)}
+  .foot-bottom{border-top:1px solid var(--border);padding-top:22px;text-align:center;color:var(--muted);font-size:14px}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    .terminal{transform:none;margin-top:10px}
+    .cards,.steps,.pricing{grid-template-columns:1fr}
+    .features{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr);gap:26px}
+    .services{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .nav-links.open{display:flex;position:absolute;top:72px;inset-inline:0;flex-direction:column;background:var(--bg-2);padding:20px;border-bottom:1px solid var(--border);gap:16px}
+    .menu-btn{display:block}
+    .nav-cta .btn-ghost{display:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo"><span class="mark">و</span> وكيل</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#tracks">المسارات</a>
+      <a href="#why">ليش وكيل</a>
+      <a href="#how">كيف تبدأ</a>
+      <a href="#pricing">الاشتراك</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#newsletter" class="btn btn-ghost">تسجيل الدخول</a>
+      <a href="#newsletter" class="btn btn-primary">ابدأ مجانًا</a>
+      <button class="menu-btn" id="menuBtn">☰</button>
+    </div>
+  </div>
+</header>
+<section class="hero">
+  <div class="glow a"></div>
+  <div class="glow b"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><span class="dot"></span> منصّة عربية للذكاء الاصطناعي العملي</span>
+      <h1 class="hero-title">تعلّم <span class="grad-text">الذكاء الاصطناعي</span> وتبني <span class="grad-text">وكلاء AI</span> بالعربي</h1>
+      <p class="sub">دروس عملية خطوة بخطوة عن Claude و Claude Code وبناء وكلاء الذكاء الاصطناعي والأتمتة — من الصفر للاحتراف، وكيف تحوّلها إلى دخل حقيقي.</p>
+      <div class="hero-cta">
+        <a href="#newsletter" class="btn btn-primary">ابدأ التعلّم مجانًا ←</a>
+        <a href="#tracks" class="btn btn-ghost">شاهد المسارات</a>
+      </div>
+      <div class="hero-note">🔒 بدون خبرة برمجية سابقة — نبدأ من الصفر</div>
+    </div>
+    <div>
+      <div class="terminal">
+        <div class="term-bar">
+          <span class="d r"></span><span class="d y"></span><span class="d g"></span>
+          <span class="term-title">wakeel — claude-code</span>
+        </div>
+        <div class="term-body">
+          <div><span class="mut">$</span> <span class="cmd">claude</span> "ابنِ لي وكيل يرتّب إيميلاتي"</div>
+          <div class="ok">✓ جاري تحليل المهمة...</div>
+          <div class="mut">&#8594; إنشاء الوكيل (Agent)</div>
+          <div class="mut">&#8594; ربط البريد + قواعد الفرز</div>
+          <div class="am">★ الوكيل جاهز ويشتغل تلقائيًا</div>
+          <div><span class="mut">$</span> <span class="cmd">تعلّم كيف تبنيه بنفسك</span> <span class="cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wrap sec" style="padding-top:20px">
+  <div class="stats reveal">
+    <div class="stat"><div class="num grad-text">+40</div><div class="lbl">درس عملي</div></div>
+    <div class="stat"><div class="num grad-text">5</div><div class="lbl">مسارات متكاملة</div></div>
+    <div class="stat"><div class="num grad-text">100%</div><div class="lbl">بالعربي</div></div>
+    <div class="stat"><div class="num grad-text">0</div><div class="lbl">خبرة مطلوبة للبدء</div></div>
+  </div>
+</div>
+<section class="sec" id="tracks">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">المسارات التعليمية</div>
+      <h2>كل ما تحتاجه لتتقن الذكاء الاصطناعي</h2>
+      <p>مسارات مرتّبة من الأساسيات للاحتراف، كل مسار سلسلة دروس قصيرة وعملية تطبّقها مباشرة.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><div class="ic">💬</div><h3>Claude للإنتاجية</h3><p>استخدم Claude في الكتابة، التحليل، التلخيص، والبحث. أتقن كتابة الأوامر (Prompts) اللي تجيب لك أفضل النتائج.</p><span class="tag">للمبتدئين</span></div>
+      <div class="card reveal"><div class="ic">⌨️</div><h3>Claude Code</h3><p>تعلّم كيف تبرمج وتنجز مشاريع كاملة بمساعدة Claude Code من الطرفية — حتى لو ما عندك خلفية برمجية.</p><span class="tag">الأكثر طلبًا</span></div>
+      <div class="card reveal"><div class="ic">🤖</div><h3>بناء وكلاء AI</h3><p>ابنِ وكلاء ذكاء اصطناعي (AI Agents) ينفّذون مهام حقيقية: خدمة عملاء، بحث، تنظيم، وأتمتة كاملة.</p><span class="tag">متقدّم</span></div>
+      <div class="card reveal"><div class="ic">⚙️</div><h3>الأتمتة بدون كود</h3><p>اربط تطبيقاتك وأتمت أعمالك بأدوات مثل Make و n8n مع الذكاء الاصطناعي، بدون كتابة سطر برمجي.</p><span class="tag">عملي</span></div>
+      <div class="card reveal"><div class="ic">💰</div><h3>حقّق دخل من AI</h3><p>حوّل مهاراتك لدخل: خدمات للشركات، منتجات رقمية، ومحتوى — نماذج عمل مجرّبة بخطوات واضحة.</p><span class="tag">دخل</span></div>
+      <div class="card reveal"><div class="ic">🧠</div><h3>أساسيات الذكاء الاصطناعي</h3><p>افهم كيف تشتغل النماذج، الفرق بين الأدوات، ومتى تستخدم كل واحدة — أساس قوي قبل ما تتعمّق.</p><span class="tag">تأسيسي</span></div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="why" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">ليش وكيل</div>
+      <h2>محتوى تطبّقه، مو بس تشوفه</h2>
+    </div>
+    <div class="features">
+      <div class="feat reveal"><div class="fi">🎯</div><div><h4>عملي 100%</h4><p>كل درس ينتهي بشي تطبّقه بنفسك على جهازك، مو مجرد نظريات.</p></div></div>
+      <div class="feat reveal"><div class="fi">🗣️</div><div><h4>بالعربي وبتبسيط</h4><p>مصطلحات مشروحة ببساطة، بدون تعقيد، تناسب كل المستويات.</p></div></div>
+      <div class="feat reveal"><div class="fi">🔄</div><div><h4>محدّث باستمرار</h4><p>مجال الـAI يتغيّر بسرعة، ونحدّث الدروس أول بأول مع كل جديد.</p></div></div>
+      <div class="feat reveal"><div class="fi">🤝</div><div><h4>مجتمع داعم</h4><p>انضم لمجتمع يتعلّم معك، يشارك مشاريعه، ويجاوب أسئلتك.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">كيف تبدأ</div>
+      <h2>ثلاث خطوات وتبدأ رحلتك</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">1</div><h4>اشترك مجانًا</h4><p>سجّل بريدك واحصل على أول درس ودليل البداية فورًا.</p></div>
+      <div class="step reveal"><div class="n">2</div><h4>اختر مسارك</h4><p>ابدأ بالمسار اللي يناسب هدفك — إنتاجية، برمجة، أو بناء وكلاء.</p></div>
+      <div class="step reveal"><div class="n">3</div><h4>طبّق واكسب</h4><p>نفّذ مشاريع حقيقية وحوّل مهاراتك إلى دخل بخطوات واضحة.</p></div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="pricing" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">الاشتراك</div>
+      <h2>ابدأ مجانًا، وطوّر وقت ما تجهز</h2>
+      <p>خطط مرنة تناسب الجميع. ابدأ بدون أي تكلفة وترقّى لما تبي محتوى أعمق ومجتمع أقرب.</p>
+    </div>
+    <div class="pricing">
+      <div class="plan reveal"><h3>مجاني</h3><div class="price">0 <span>ريال</span></div><ul><li>نشرة أسبوعية بأحدث أدوات AI</li><li>دروس تأسيسية مختارة</li><li>دليل البداية للمبتدئين</li><li>وصول للمجتمع العام</li></ul><a href="#newsletter" class="btn btn-ghost">ابدأ الآن</a></div>
+      <div class="plan featured reveal"><h3>العضوية الاحترافية</h3><div class="price">49 <span>ريال / شهر</span></div><ul><li>كل المسارات الخمسة كاملة</li><li>دروس عملية جديدة كل أسبوع</li><li>قوالب ومشاريع جاهزة</li><li>مجتمع خاص + جلسات أسئلة</li><li>شهادة إتمام لكل مسار</li></ul><a href="#newsletter" class="btn btn-primary">اشترك الآن</a></div>
+      <div class="plan reveal"><h3>للشركات</h3><div class="price">حسب الطلب</div><ul><li>تدريب فريقك على أدوات AI</li><li>ورش عمل مخصّصة</li><li>بناء حلول أتمتة لأعمالكم</li><li>دعم واستشارات مباشرة</li></ul><a href="#contact" class="btn btn-amber">تواصل معنا</a></div>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="news reveal" id="newsletter">
+      <div class="glow a" style="opacity:.25;top:-120px;right:-80px;left:auto"></div>
+      <h2>احصل على أول درس <span class="grad-text">مجانًا</span></h2>
+      <p>انضم لآلاف المتعلّمين واستقبل كل أسبوع أفضل أدوات وحيل الذكاء الاصطناعي في بريدك.</p>
+      <form id="newsForm">
+        <input type="email" placeholder="اكتب بريدك الإلكتروني" required aria-label="البريد الإلكتروني" />
+        <button type="submit" class="btn btn-primary">اشترك مجانًا</button>
+      </form>
+      <div class="ok-msg" id="okMsg">✓ تم تسجيلك! تحقق من بريدك لاستلام أول درس.</div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="services reveal">
+      <div>
+        <h2>عندك مشروع أو فريق تبي تطوّره بالـAI؟</h2>
+        <p>نقدّم للشركات والأفراد خدمات تدريب، ورش عمل، وبناء حلول أتمتة ووكلاء ذكاء اصطناعي جاهزة للعمل.</p>
+        <div class="list">
+          <div>تدريب الفرق على Claude و AI Agents</div>
+          <div>بناء وكلاء وأتمتة مخصّصة لأعمالك</div>
+          <div>استشارات لتبنّي الذكاء الاصطناعي</div>
+        </div>
+      </div>
+      <div style="text-align:center">
+        <a href="mailto:hello@wakeel.ai" class="btn btn-amber" style="font-size:18px;padding:16px 32px">راسلنا الآن ←</a>
+        <p style="color:var(--muted);margin-top:14px;font-size:14px">نرد خلال 24 ساعة</p>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a href="#" class="logo"><span class="mark">و</span> وكيل</a>
+        <p>منصّة عربية تعلّمك الذكاء الاصطناعي و بناء وكلاء AI خطوة بخطوة، وتحوّل مهاراتك إلى دخل.</p>
+        <div class="socials">
+          <a href="#" aria-label="انستقرام" title="انستقرام">IG</a>
+          <a href="#" aria-label="تيك توك" title="تيك توك">TT</a>
+          <a href="#" aria-label="يوتيوب" title="يوتيوب">YT</a>
+          <a href="#" aria-label="إكس" title="إكس">X</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>المسارات</h5>
+        <a href="#tracks">Claude للإنتاجية</a>
+        <a href="#tracks">Claude Code</a>
+        <a href="#tracks">بناء وكلاء AI</a>
+        <a href="#tracks">الأتمتة بدون كود</a>
+      </div>
+      <div class="foot-col">
+        <h5>المنصّة</h5>
+        <a href="#why">ليش وكيل</a>
+        <a href="#pricing">الاشتراك</a>
+        <a href="#contact">للشركات</a>
+        <a href="#newsletter">النشرة البريدية</a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 وكيل — جميع الحقوق محفوظة. صُنع بشغف لتعليم الذكاء الاصطناعي بالعربي.</div>
+  </div>
+</footer>
+<script>
+  const menuBtn=document.getElementById('menuBtn');
+  const navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+  const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  const form=document.getElementById('newsForm');
+  const okMsg=document.getElementById('okMsg');
+  form.addEventListener('submit',(e)=>{e.preventDefault();form.style.display='none';okMsg.style.display='block';});
+</script>
+</body>
+</html>
